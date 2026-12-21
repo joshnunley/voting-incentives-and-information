@@ -1,0 +1,9 @@
+0 0 0 {'empty': 1646, 'tie': 0, 'J': 0, 'D': 37, 'opposite': 0, 'corners': 685, 'split': 640}
+0 0 1 {'empty': 2711, 'tie': 23, 'J': 0, 'D': 0, 'opposite': 0, 'corners': 1268, 'split': 2274}
+0 1 0 {'empty': 2864, 'tie': 0, 'J': 77, 'D': 361, 'opposite': 53, 'corners': 4168, 'split': 5795}
+0 1 1 {'empty': 5620, 'tie': 75, 'J': 0, 'D': 0, 'opposite': 0, 'corners': 3586, 'split': 7553}
+1 0 0 {'empty': 1863, 'tie': 0, 'J': 0, 'D': 29, 'opposite': 0, 'corners': 2089, 'split': 2253}
+1 0 1 {'empty': 3044, 'tie': 39, 'J': 0, 'D': 0, 'opposite': 0, 'corners': 3512, 'split': 4867}
+1 1 0 {'empty': 7953, 'tie': 0, 'J': 0, 'D': 58, 'opposite': 148, 'corners': 6089, 'split': 12520}
+1 1 1 {'empty': 2234, 'tie': 25, 'J': 0, 'D': 0, 'opposite': 0, 'corners': 1093, 'split': 1624}
+independent cover passed 69900 corner keys

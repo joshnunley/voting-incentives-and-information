@@ -1,0 +1,5 @@
+7 [2, 2] identical corrected tables for 4 rivals; exact columns 1 8
+8 [2, 3] identical corrected tables for 5 rivals; exact columns 1 59/3
+10 [3, 3] identical corrected tables for 6 rivals; exact columns 1 141/16
+12 [3, 2, 3] identical corrected tables for 8 rivals; exact columns 1 79/4
+price dualities 1431

@@ -1,0 +1,10 @@
+secants, cyclic profile and adjacent swaps verified
+branch 0 -1 12868 CacheInfo(hits=38250, misses=10081, maxsize=None, currsize=10081) CacheInfo(hits=35651, misses=373, maxsize=None, currsize=373)
+branch 1 -1 26176 CacheInfo(hits=84861, misses=33772, maxsize=None, currsize=33772) CacheInfo(hits=106727, misses=572, maxsize=None, currsize=572)
+branch 0 0 2310 CacheInfo(hits=90354, misses=35127, maxsize=None, currsize=35127) CacheInfo(hits=110889, misses=590, maxsize=None, currsize=590)
+branch 1 0 5130 CacheInfo(hits=105581, misses=39150, maxsize=None, currsize=39150) CacheInfo(hits=122974, misses=620, maxsize=None, currsize=620)
+branch 0 1 8948 CacheInfo(hits=128306, misses=45485, maxsize=None, currsize=45485) CacheInfo(hits=141979, misses=1294, maxsize=None, currsize=1294)
+branch 1 1 21726 CacheInfo(hits=195074, misses=65602, maxsize=None, currsize=65602) CacheInfo(hits=202330, misses=1411, maxsize=None, currsize=1411)
+branch 0 2 20252 CacheInfo(hits=235537, misses=83519, maxsize=None, currsize=83519) CacheInfo(hits=256081, misses=1413, maxsize=None, currsize=1413)
+branch 1 2 3610 CacheInfo(hits=241274, misses=85963, maxsize=None, currsize=85963) CacheInfo(hits=263413, misses=1413, maxsize=None, currsize=1413)
+rational replay of all corner minima passed

@@ -1,0 +1,37 @@
+Checking ratios
+C in (0.2981736811615970, 0.2981736811615971)
+unit-sum leading constant in (1.092105638043494, 1.092105638043495)
+common strategyproof factor in (1.34383420067599, 1.34383420067600)
+finite recursion and first-order conditions verified
+group election, voters and candidates (6, 29)
+group election, voters and candidates (84, 42)
+group election, voters and candidates (12, 31)
+simultaneous-inequality grid lists checked 18564
+Checking all_powers
+Unrestricted family common multiplier: 1.0371057741802516 1.037105774180487 (printed endpoints rounded)
+X2 low 1237491788578776185/4611686018427387904 0.2683382571220163
+X1 high 1217186462375820189/4611686018427387904 0.263935241365562
+start at 2 684129198756500435/4611686018427387904 0.14834687271051306
+Low first-place shares 151364859343403769/576460752303423488 0.2625761749409299
+Checking norm_tables
+7 [2, 2] identical corrected tables for 4 rivals; exact columns 1 8
+8 [2, 3] identical corrected tables for 5 rivals; exact columns 1 59/3
+10 [3, 3] identical corrected tables for 6 rivals; exact columns 1 141/16
+12 [3, 2, 3] identical corrected tables for 8 rivals; exact columns 1 79/4
+price dualities 1431
+Checking norm_general
+plateau 0.8038967...
+critical k/sqrt(m) 1.9265573...
+stationary points for fixed baseline and rounded comparisons 120
+Checking ratio_voting
+sum lottery [0.289676 0.274524 0.172352 0.151837 0.111612]
+  sum profile distortion 2.262743, certificate 2.262743
+range lottery [0.614754 0.221311 0.098361 0.065574 0.      ]
+  range profile distortion 1.876923, certificate 1.876923
+joint lottery [0.289676 0.274524 0.172352 0.151837 0.111612]
+  sum profile distortion 2.262743, certificate 2.262743
+  range profile distortion 1.998366, certificate 2.930121
+balanced lottery [0.28 0.28 0.18 0.18 0.08]
+  sum profile distortion 2.297111, certificate 2.500000
+  range profile distortion 1.960784, certificate 2.500000
+strategyproof common lottery [0.228873 0.235911 0.2      0.2      0.135217]

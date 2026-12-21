@@ -1,0 +1,11 @@
+Python in the original log and this run Python 3.12.0 Python 3.12.11
+verification 17 output lines match
+audit 10 output lines match
+ratios 8 output lines match
+all_powers 5 output lines match
+norm_tables 5 output lines match
+norm_general 3 output lines match
+ratio_voting illustrative LP example executed, no reference log
+Eight-voter count profiles 1287
+Failed profiles by number of tickets at guarantee 2/3 {3: 48, 6: 12, 9: 0, 12: 0, 15: 0}
+Ordered report comparisons at 38 tickets including identical reports 28512

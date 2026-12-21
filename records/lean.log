@@ -1,0 +1,186 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+Checking ElectionRate.lean
+'Three.Evidence.positional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Evidence.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Evidence.finite_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ElectionData.lean
+'Three.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Freeze.lean
+'Three.LocalData.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ElectionQuadratic.lean
+'Three.moveD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.moveJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ElectionRounding.lean
+'Three.LocalData.roundD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.LocalData.roundZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.LocalData.roundJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Electorate.lean
+'Three.Grid.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Grid.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking WelfareTests.lean
+'Three.Contest.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Contest.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Contest.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking VotingCosts.lean
+'Three.priceD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.priceJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.weightsJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking VotingTransfer.lean
+'Three.Compare.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FiniteGuarantee.lean
+'Three.Compare.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.electorate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking BallotOperator.lean
+'Three.Bellman.fee_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FeeBounds.lean
+'Three.Bellman.feeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.vary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking BallotInfimum.lean
+'Three.Bellman.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ResponseFixedPoint.lean
+'Three.Bellman.step_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.solution_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.solution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ResponseStability.lean
+'Three.Bellman.at_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.guide_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ResponseLocal.lean
+'Three.Bellman.Located.localData' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ResponseSlope.lean
+'Three.Bellman.Located.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Located.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking TruthOptimum.lean
+'Three.Bellman.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Certificate.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Certificate.toLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Certificate.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Certificate.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Certificate.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking VotingWitness.lean
+'Three.Contest.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Contest.five_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Contest.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking EightVoters.lean
+'Three.Eight.table' does not depend on any axioms
+'Three.Eight.truthful_ticket' depends on axioms: [propext, Quot.sound]
+
+Checking EightMenus.lean
+'Three.Eight.covers9' does not depend on any axioms
+'Three.Eight.covers12' does not depend on any axioms
+'Three.Eight.covers15' does not depend on any axioms
+
+Checking EightTickets.lean
+'Three.Eight.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Eight.truthful_denominator' depends on axioms: [propext, Quot.sound]
+
+Checking TicketObstruction.lean
+'Three.Contest.binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.ticket_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking TruthfulRule.lean
+'Three.Response.truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Response.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.all_utilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking AllProfiles.lean
+'Three.two_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.every_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking RankDual.lean
+'Three.Rank.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Rank.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking SharpRule.lean
+'Three.Response.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Certificate.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Anonymous.lean
+'Three.Balanced.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Necessary.lean
+'Three.Symmetric.contest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Orbit.lean
+'Three.Orbit.contest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Binding.lean
+'Three.Orbit.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Orbit.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GuideBridge.lean
+'Three.Bellman.Guide.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Guide.touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Rates.lean
+'Three.Bellman.Tube.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Contacts.lean
+'Three.Bellman.Guide.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Guide.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Optimizer.lean
+'Three.Bellman.Core.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Core.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Corner.lean
+'Three.Cover.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Cover.Box.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Midpoint.lean
+'Three.Bellman.j_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.d_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Curvature.lean
+'Three.Bellman.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.diff_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Opposite.lean
+'Three.Bellman.Active.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ChartData.lean
+'Three.Bellman.Tests.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Sides.lean
+'Three.Bellman.Chart.second_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Chart.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Left.lean
+'Three.Bellman.Chart.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Tie.lean
+'Three.Bellman.Chart.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Subdivision.lean
+'Three.Bellman.Tests.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Paper.lean
+'Three.Bellman.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.profile_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GridLP.lean
+'Three.LP.ofOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.LP.Feasible.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.LP.Feasible.top_step' depends on axioms: [propext, Classical.choice, Quot.sound]

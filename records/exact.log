@@ -1,0 +1,18 @@
+Python 3.12.11
+Lower bound 19/12
+Eight-voter profiles 1287
+Lower bound 278820650505/176097230086
+residual verified
+case and slope bounds verified
+breakpoints, initial slopes and value interval verified
+branch 0 -1 12868 CacheInfo(hits=38250, misses=10081, maxsize=300000, currsize=10081) CacheInfo(hits=35368, misses=373, maxsize=None, currsize=373)
+branch 1 -1 26176 CacheInfo(hits=84861, misses=33772, maxsize=300000, currsize=33772) CacheInfo(hits=106253, misses=572, maxsize=None, currsize=572)
+branch 0 0 2310 CacheInfo(hits=90354, misses=35127, maxsize=300000, currsize=35127) CacheInfo(hits=110405, misses=590, maxsize=None, currsize=590)
+branch 1 0 5130 CacheInfo(hits=105581, misses=39150, maxsize=300000, currsize=39150) CacheInfo(hits=122466, misses=620, maxsize=None, currsize=620)
+branch 0 1 8948 CacheInfo(hits=128306, misses=45485, maxsize=300000, currsize=45485) CacheInfo(hits=141053, misses=1294, maxsize=None, currsize=1294)
+branch 1 1 21726 CacheInfo(hits=195074, misses=65602, maxsize=300000, currsize=65602) CacheInfo(hits=201332, misses=1411, maxsize=None, currsize=1411)
+branch 0 2 20252 CacheInfo(hits=235537, misses=83519, maxsize=300000, currsize=83519) CacheInfo(hits=255082, misses=1413, maxsize=None, currsize=1413)
+branch 1 2 3610 CacheInfo(hits=241274, misses=85963, maxsize=300000, currsize=85963) CacheInfo(hits=262414, misses=1413, maxsize=None, currsize=1413)
+(0, 0, 4, 0, 4, 0) (0.2631552386289777, 0.36842238068551114, 0.36842238068551114)
+(4, 0, 1, 0, 0, 3) (0.4595404022407046, 0.3805900456983045, 0.15986955206099085)
+(8, 2, 5, 1, 0, 4) (0.49719954974220715, 0.44140848239327796, 0.06139196786451492)

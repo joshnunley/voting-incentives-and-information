@@ -1,0 +1,8 @@
+C in (0.2981736811615970, 0.2981736811615971)
+unit-sum leading constant in (1.092105638043494, 1.092105638043495)
+common strategyproof factor in (1.34383420067599, 1.34383420067600)
+finite recursion and first-order conditions verified
+group election, voters and candidates (6, 29)
+group election, voters and candidates (84, 42)
+group election, voters and candidates (12, 31)
+simultaneous-inequality grid lists checked 18564
