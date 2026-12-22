@@ -75,3 +75,15 @@ SPFormula.lean
 SPReduce.lean
 SymNorm.lean
 SameFrontier.lean
+PowerSums.lean
+PowerPrice.lean
+PowerLimit.lean
+SupLimit.lean
+PowerCross.lean
+PowerFrontier.lean
+PowerNorm.lean
+PowerMin.lean
+SPCredit.lean
+SPFront.lean
+SPMain.lean
+SPTable.lean

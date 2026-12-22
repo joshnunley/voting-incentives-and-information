@@ -32,6 +32,21 @@ theorem SymNorm.flatDomain_renamable {m : ℕ} (N : SymNorm m) : Renamable N.fla
 theorem Meets.anti {m : ℕ} {f : Rule m} {D E : Domain m} {c : ℝ} (h : Meets f E c) (hDE : D ⊆ E) :
     Meets f D c := fun n hn P u hu => h n hn P u fun i => ⟨hDE (hu i).1, (hu i).2⟩
 
+/-- A domain that contains, for some positive height at each size, every utility constant on a set
+of that size and zero elsewhere. -/
+def Rich {m : ℕ} (D : Domain m) : Prop := ∀ j, 1 ≤ j → j < m → ∃ h : ℝ, 0 < h ∧ Flat D j h
+
+/-- The rule sees only the position matrix and the head-to-head totals, or it is truthful on a
+domain that contains a multiple of every proper prefix. -/
+def Restricted {m : ℕ} (f : Rule m) : Prop := TableRule f ∨ ∃ D : Domain m, Rich D ∧ Truthful f D
+
+theorem SymNorm.domain_rich {m : ℕ} [NeZero m] (N : SymNorm m) (z : Bool) : Rich (N.domain z) :=
+  fun _ hj hjm => ⟨_, one_div_pos.mpr (N.prefixNorm_pos hj), N.domain_flat z hj hjm⟩
+
+theorem Rich.mono {m : ℕ} {D E : Domain m} (h : Rich D) (hDE : D ⊆ E) : Rich E := fun j hj hjm => by
+  obtain ⟨x, hx, hf⟩ := h j hj hjm
+  exact ⟨x, hx, fun S hS => hDE (hf S hS)⟩
+
 /-- The largest scaled distortion of a rule over the listed domains. -/
 def cost {m : ℕ} {L : Type*} (D : L → Domain m) (t : L → ℝ) (f : Rule m) : ℝ≥0∞ :=
   ⨆ l, ENNReal.ofReal (t l) * distortion f (D l)
@@ -63,7 +78,7 @@ theorem le_cost {m : ℕ} {L : Type*} {D : L → Domain m} {t : L → ℝ} (ht :
 a zero last utility, and positive targets. All of them may depend on `m`. The least total price
 is within a factor `1 ± ε` of the least cost in three classes: fixed nonincreasing rank scores,
 strategyproof rules, and rules that see the position matrix and every head-to-head total.
-Truthfulness is needed for one of the domains only. The lower bound tests only utilities constant
+Truthfulness is needed for one domain only, such as one of those listed. The lower bound tests only utilities constant
 on a nonempty proper prefix. The family of domains is finite, or is any family for which the
 highest price at each rank is attained. -/
 theorem same_frontier {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ (_ : NeZero m) (L : Type)
@@ -71,7 +86,7 @@ theorem same_frontier {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ (
     Attained m (fun l => (N l).prefixNorm) t →
     (∃ f : Rule m, f.Valid ∧ ScoreRule f ∧ cost (fun l => (N l).domain (z l)) t f ≤
       ENNReal.ofReal ((1 + ε) * frontier m (fun l => (N l).prefixNorm) t)) ∧
-    ∀ f : Rule m, f.Valid → (TableRule f ∨ ∃ l, Truthful f ((N l).domain (z l))) →
+    ∀ f : Rule m, f.Valid → Restricted f →
       ENNReal.ofReal ((1 - ε) * frontier m (fun l => (N l).prefixNorm) t) ≤
         cost (fun l => (N l).flatDomain) t f := by
   filter_upwards [table_frontier hε, score_frontier hε, eventually_ge_atTop 2] with m h₁ h₂ hm
@@ -87,10 +102,9 @@ theorem same_frontier {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ (
     refine le_cost ht hf fun c hc hM => ?_
     obtain ⟨f', hf', ht', hM'⟩ : ∃ f' : Rule m, f'.Valid ∧ TableRule f' ∧
         ∀ D : Domain m, Renamable D → ∀ c, Meets f D c → Meets f' D c := by
-      rcases hclass with h | ⟨l, h⟩
+      rcases hclass with h | ⟨D₀, hD₀, h⟩
       · exact ⟨f, hf, h, fun _ _ _ h => h⟩
-      · exact truthful_table hf h fun j hj hjm =>
-          ⟨_, one_div_pos.mpr ((N l).prefixNorm_pos hj), (N l).domain_flat (z l) hj hjm⟩
+      · exact truthful_table hf h hD₀
     exact h₁ L _ t (fun l => (N l).flatDomain) hatt hs (fun l _ hj hjm => (N l).flatDomain_flat hj hjm)
       ht f' hf' ht' c hc fun l => hM' _ (N l).flatDomain_renamable _ (hM l)
 
