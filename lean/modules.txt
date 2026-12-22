@@ -176,3 +176,7 @@ GenAtoms.lean
 GenRound.lean
 GenReduce.lean
 GenCore.lean
+GenFixed.lean
+GenBallot.lean
+GenRespond.lean
+GenUpper.lean
