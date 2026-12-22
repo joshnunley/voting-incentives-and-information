@@ -197,3 +197,8 @@ MixedNorms.lean
 HighData.lean
 HighCheck.lean
 HighValue.lean
+Strategy.lean
+Budgets.lean
+Weights.lean
+NearOne.lean
+GenBranch.lean
