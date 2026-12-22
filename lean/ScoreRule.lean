@@ -101,6 +101,24 @@ def Pays (f : Rule m) (a : ℕ → ℝ) (c : ℝ) : Prop :=
       1 + (((P i x : ℕ) + 1 : ℕ) - a (P i x + 1)) * v i ≤ ∑ y, u i y) →
         (∑ i, v i) / n ≤ c * expected (f n P) u
 
+/-- The same when every voter has her own index, with one common target. A guarantee `C / c` holds
+for every candidate and every choice of indices with target `c`. -/
+def PaysEach {L : Type*} (f : Rule m) (a : L → ℕ → ℝ) (t : L → ℝ) (C : ℝ) : Prop :=
+  ∀ n : ℕ, 0 < n → ∀ (P : Profile n m) (u : Fin n → Util m), Admissible Set.univ P u →
+    ∀ (x : Fin m) (v : Fin n → ℝ) (l : Fin n → L) (c : ℝ), 0 < c → (∀ i, t (l i) = c) →
+      (∀ i, 0 ≤ v i ∧ v i ≤ u i x ∧ v i * a (l i) (P i x + 1) ≤ 1 ∧
+        1 + (((P i x : ℕ) + 1 : ℕ) - a (l i) (P i x + 1)) * v i ≤ ∑ y, u i y) →
+          (∑ i, v i) / n ≤ C / c * expected (f n P) u
+
+theorem PaysEach.pays {L : Type*} {f : Rule m} {a : L → ℕ → ℝ} {t : L → ℝ} {C : ℝ}
+    (h : PaysEach f a t C) {l : L} (hl : 0 < t l) : Pays f (a l) (C / t l) :=
+  fun n hn P u hu x v hv => h n hn P u hu x v (fun _ => l) _ hl (fun _ => rfl) hv
+
+theorem PaysEach.mono {L : Type*} {f : Rule m} (hf : f.Valid) {a : L → ℕ → ℝ} {t : L → ℝ} {C C' : ℝ}
+    (h : PaysEach f a t C) (hC : C ≤ C') : PaysEach f a t C' := fun n hn P u hu x v l c hc hl hv =>
+  (h n hn P u hu x v l c hc hl hv).trans (mul_le_mul_of_nonneg_right
+    (div_le_div_of_nonneg_right hC hc.le) (expected_nonneg hu (hf n P).1))
+
 theorem Pays.meets {f : Rule m} {a : ℕ → ℝ} {c : ℝ} (h : Pays f a c) {D : Domain m}
     (hD : Ranked D a) : Meets f D c := fun n hn P u hu x =>
   h n hn P u (fun i => ⟨trivial, (hu i).2⟩) x (fun i => u i x) fun i =>
@@ -194,11 +212,11 @@ theorem priceScores_sum {B : ℝ} : ∑ j, priceScores m a t B j =
 
 /-- **The scores pay for every target.** -/
 theorem score_pays (h : Attained m a t) (hs : Scales a) (hm : 0 < m)
-    (ht : ∀ l, 0 < t l) {u₀ : ℝ} (hu₀ : ∀ l, t l ≤ u₀)
-    (hu : 0 ≤ u₀) {B : ℝ} (hB : 0 < B) (l : L) :
-    Pays (scoreRule (priceScores m a t B) (B + √m * u₀)) (a l)
-      ((totalPrice m (Nat.sqrt m) a t B + √m * u₀) / t l) := by
-  intro n hn P u hadm x v hcredit
+    {u₀ : ℝ} (hu₀ : ∀ l, t l ≤ u₀)
+    (hu : 0 ≤ u₀) {B : ℝ} (hB : 0 < B) :
+    PaysEach (scoreRule (priceScores m a t B) (B + √m * u₀)) a t
+      (totalPrice m (Nat.sqrt m) a t B + √m * u₀) := by
+  intro n hn P u hadm x v l c hc hl hcredit
   have hmr : (0:ℝ) < m := Nat.cast_pos.mpr hm
   have hnr : (0:ℝ) < n := Nat.cast_pos.mpr hn
   set b := B + √m * u₀ with hb
@@ -232,30 +250,31 @@ theorem score_pays (h : Attained m a t) (hs : Scales a) (hm : 0 < m)
     exact Finset.single_le_sum (f := fun y => (∑ i, w (P i y)) / n * welfare u y)
       (fun y _ => mul_nonneg (div_nonneg (Finset.sum_nonneg fun _ _ => hw₀ _) hnr.le) (hW y))
       (Finset.mem_univ x)
-  rw [div_mul_eq_mul_div, le_div_iff₀ (ht l)]
+  rw [div_mul_eq_mul_div, le_div_iff₀ hc]
   refine le_trans ?_ h₁
   rcases hz₀.eq_or_lt with h₀ | hzpos
   · have h₃ : 0 ≤ ∑ y, welfare u y := Finset.sum_nonneg fun y _ => hW y
-    change z * t l ≤ _
+    change z * c ≤ _
     rw [← h₀, zero_mul, mul_zero, add_zero]
     have : 0 ≤ b := hB.le.trans hbB
     positivity
   -- one ballot at a time
-  have key : ∀ i, t l * v i + B / m * (1 - v i / z) ≤
+  have key : ∀ i, c * v i + B / m * (1 - v i / z) ≤
       b / m * ∑ y, u i y + w (P i x) * z := by
     intro i
     obtain ⟨hv, _, hcap, htot⟩ := hcredit i
     have hj : 1 ≤ (P i x : ℕ) + 1 := Nat.succ_pos _
-    have ha := hs.pos l hj
-    have he := hs.extra_nonneg l hj
+    have ha := hs.pos (l i) hj
+    have he := hs.extra_nonneg (l i) hj
     set v := v i
     set s := ∑ y, u i y
     have hs₁ : 1 ≤ s := by
       have := mul_nonneg he hv
       linarith
     by_cases hJ : (P i x : ℕ) + 1 ≤ Nat.sqrt m
-    · have h₂ : price m a t B l ((P i x : ℕ) + 1) ≤ w (P i x) := by
-        rw [hw, priceScores, if_pos hJ]; exact h.le_top hB hj l
+    · have h₂ : price m a t B (l i) ((P i x : ℕ) + 1) ≤ w (P i x) := by
+        rw [hw, priceScores, if_pos hJ]; exact h.le_top hB hj (l i)
+      rw [← hl i]
       refine (ballot_pays (M := m) hB hmr hzpos ha hv hcap (le_max_right 0 _) h₂ htot).trans ?_
       have : B / m * s ≤ b / m * s := by gcongr
       linarith
@@ -268,7 +287,7 @@ theorem score_pays (h : Attained m a t) (hs : Scales a) (hm : 0 < m)
         exact_mod_cast h₄
       have h₄ : ((P i x : ℕ) + 1 : ℕ) * v ≤ s := by
         have : (((P i x : ℕ) + 1 : ℕ) : ℝ) * v ≤
-          1 + ((((P i x : ℕ) + 1 : ℕ) : ℝ) - a l (P i x + 1)) * v := by linarith
+          1 + ((((P i x : ℕ) + 1 : ℕ) : ℝ) - a (l i) (P i x + 1)) * v := by linarith
         exact this.trans htot
       have h₅ : u₀ * v ≤ √m * u₀ / m * s := by
         calc u₀ * v = √m * u₀ / m * (√m * v) := by
@@ -277,7 +296,7 @@ theorem score_pays (h : Attained m a t) (hs : Scales a) (hm : 0 < m)
               linear_combination (-(u₀ * v)) * this
           _ ≤ √m * u₀ / m * (((P i x : ℕ) + 1 : ℕ) * v) := by gcongr
           _ ≤ _ := by gcongr
-      have h₆ : t l * v ≤ u₀ * v := mul_le_mul_of_nonneg_right (hu₀ l) hv
+      have h₆ : c * v ≤ u₀ * v := mul_le_mul_of_nonneg_right (hl i ▸ hu₀ (l i)) hv
       have h₇ : B / m * (1 - v / z) ≤ B / m * s := by
         have : 0 ≤ v / z := div_nonneg hv hzpos.le
         have : 1 - v / z ≤ s := by linarith
@@ -294,9 +313,9 @@ theorem score_pays (h : Attained m a t) (hs : Scales a) (hm : 0 < m)
     rw [Finset.sum_comm, Finset.mul_sum]
     exact Finset.sum_congr rfl fun y _ => by unfold welfare; field_simp
   rw [h₂, h₃, mul_div_assoc, div_self hzpos.ne', mul_one, sub_self, mul_zero, add_zero] at hsum
-  have h₄ : (n:ℝ) * (z * t l) ≤
+  have h₄ : (n:ℝ) * (z * c) ≤
       n * (b / m * ∑ y, welfare u y + (∑ i, w (P i x)) / n * z) := by
-    calc (n:ℝ) * (z * t l) = t l * (n * z) := by ring
+    calc (n:ℝ) * (z * c) = c * (n * z) := by ring
       _ ≤ _ := hsum
       _ = _ := by field_simp
   exact le_of_mul_le_mul_left h₄ hnr
@@ -308,9 +327,9 @@ theorem Meets.mono {f : Rule m} (hf : f.Valid) {D : Domain m} {c c' : ℝ} (h : 
 end
 
 /-- **Upper bound.** Fixed rank scores attain the least total price to leading order. -/
-theorem score_frontier_pays {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ (L : Type) (a : L → ℕ → ℝ)
+theorem score_frontier_each {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ (L : Type) (a : L → ℕ → ℝ)
     (t : L → ℝ), Attained m a t → Scales a → (∀ l, 0 < t l) → ∃ f : Rule m, ScoreRule f ∧
-      ∀ l, Pays f (a l) ((1 + ε) * frontier m a t / t l) := by
+      PaysEach f a t ((1 + ε) * frontier m a t) := by
   have hlog : Tendsto (fun m : ℕ => Real.log m) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   have h₃ : Tendsto (fun m : ℕ => 4 / √(Real.log m)) atTop (𝓝 0) :=
@@ -340,12 +359,18 @@ theorem score_frontier_pays {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop,
         Finset.sum_nonneg fun j _ => priceScores_nonneg h hs hB j
       have h₂ : 0 ≤ √m * t l₀ := mul_nonneg (Real.sqrt_nonneg _) (ht l₀).le
       linarith
-  refine ⟨_, hrule, fun l => (score_pays h hs (by omega) ht hl₀ (ht l₀).le hB l).mono
-    hrule.valid (div_le_div_of_nonneg_right ?_ (ht l).le)⟩
+  refine ⟨_, hrule, (score_pays h hs (by omega) hl₀ (ht l₀).le hB).mono hrule.valid ?_⟩
   have h₅ : 4 * T / √(Real.log m) ≤ ε / 2 * T := by
     calc 4 * T / √(Real.log m) = 4 / √(Real.log m) * T := by ring
       _ ≤ _ := by gcongr
   linarith
+
+theorem score_frontier_pays {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ (L : Type) (a : L → ℕ → ℝ)
+    (t : L → ℝ), Attained m a t → Scales a → (∀ l, 0 < t l) → ∃ f : Rule m, ScoreRule f ∧
+      ∀ l, Pays f (a l) ((1 + ε) * frontier m a t / t l) := by
+  filter_upwards [score_frontier_each hε] with m hm L a t h hs ht
+  obtain ⟨f, hf, hp⟩ := hm L a t h hs ht
+  exact ⟨f, hf, fun l => hp.pays (ht l)⟩
 
 theorem score_frontier {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ (L : Type) (a : L → ℕ → ℝ)
     (t : L → ℝ) (D : L → Domain m), Attained m a t → Scales a → (∀ l, Ranked (D l) (a l)) →

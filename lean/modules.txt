@@ -193,3 +193,4 @@ TopConst.lean
 TopNorm.lean
 TopValue.lean
 TopLimit.lean
+MixedNorms.lean
