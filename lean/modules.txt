@@ -44,3 +44,16 @@ Tie.lean
 Subdivision.lean
 Paper.lean
 GridLP.lean
+FullModel.lean
+FullMinimax.lean
+FullList.lean
+FullLottery.lean
+FullElection.lean
+FullGroups.lean
+FullCaps.lean
+FullTail.lean
+FullIntegral.lean
+FullSum.lean
+FullRange.lean
+FullBoth.lean
+FullPortfolio.lean
