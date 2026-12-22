@@ -106,3 +106,13 @@ ThreeEight.lean
 ThreeTickets.lean
 ThreeExact.lean
 ThreeReplicate.lean
+ShortModel.lean
+ShortTest.lean
+ShortTwo.lean
+ShortScore.lean
+ShortRange.lean
+ShortRangeLow.lean
+ShortRangeLimit.lean
+ShortSum.lean
+ShortSumLow.lean
+ShortRoot.lean
