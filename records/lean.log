@@ -184,3 +184,273 @@ Checking GridLP.lean
 'Three.LP.ofOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Three.LP.Feasible.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Three.LP.Feasible.top_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullModel.lean
+
+Checking FullMinimax.lean
+'Voting.minimax_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullList.lean
+'Voting.capValue_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.capValue_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.capValue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullLottery.lean
+'Voting.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.best_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullElection.lean
+
+Checking FullGroups.lean
+'Voting.candidate_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullCaps.lean
+'Voting.maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.rank_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullTail.lean
+'Voting.tail_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullIntegral.lean
+'Voting.capValue_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.capValue_recip_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullSum.lean
+'Voting.unit_sum_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.unit_sum_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullRange.lean
+'Voting.unit_range_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullBoth.lean
+'Voting.unit_range_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.one_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.one_rule_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking FullPortfolio.lean
+'Voting.portfolio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.no_wide_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.budget_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking TableModel.lean
+
+Checking TableShift.lean
+
+Checking TableDesign.lean
+
+Checking TableBound.lean
+
+Checking TableWelfare.lean
+
+Checking TableLower.lean
+'Voting.table_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking PriceModel.lean
+
+Checking PriceSelect.lean
+
+Checking PriceSmall.lean
+
+Checking TableFrontier.lean
+'Voting.table_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ScoreRule.lean
+'Voting.score_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking SPLocal.lean
+
+Checking SPLoss.lean
+
+Checking SPTables.lean
+
+Checking SPFormula.lean
+
+Checking SPReduce.lean
+'Voting.truthful_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking SymNorm.lean
+
+Checking SameFrontier.lean
+'Voting.same_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking PowerSums.lean
+
+Checking PowerPrice.lean
+
+Checking PowerLimit.lean
+
+Checking SupLimit.lean
+
+Checking PowerCross.lean
+
+Checking PowerFrontier.lean
+'Voting.power_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking PowerNorm.lean
+
+Checking PowerMin.lean
+
+Checking SPCredit.lean
+
+Checking SPFront.lean
+'Voting.front_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.front_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking SPMain.lean
+'Voting.restricted_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.restricted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.common_relaxation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking SPTable.lean
+'Voting.power_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.restricted_unit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.restricted_unit_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeTests.lean
+'Voting.Triple.tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeRanks.lean
+'Voting.Triple.three_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeCounts.lean
+'Voting.Triple.exists_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.made_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeOrbit.lean
+'Voting.Triple.exists_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeProgram.lean
+'Voting.Triple.finite_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeCheck.lean
+'Voting.Triple.feasible_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeTableA.lean
+'Voting.Triple.reaches1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches16' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeTableB.lean
+'Voting.Triple.reaches17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches19' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeTableC.lean
+'Voting.Triple.reaches20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.reaches21' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeTableD.lean
+'Voting.Triple.reaches22' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeTableE.lean
+'Voting.Triple.reaches23' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeTableF.lean
+'Voting.Triple.reaches24' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeDuals.lean
+'Voting.Triple.dual1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.dual24' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeTable.lean
+'Voting.Triple.finite_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeRational.lean
+'Voting.Triple.rational_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.finite_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeEight.lean
+'Voting.Triple.eight_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.tickets_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeTickets.lean
+'Voting.Triple.tickets_truthful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeExact.lean
+'Voting.Triple.truthful_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ThreeReplicate.lean
+'Voting.Triple.achieves_replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortModel.lean
+'Voting.short_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortTest.lean
+'Voting.Fair.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.exists_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortTwo.lean
+
+Checking ShortScore.lean
+'Voting.range_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortRange.lean
+'Voting.short_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.range_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortRangeLow.lean
+'Voting.range_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortRangeLimit.lean
+'Voting.short_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortSum.lean
+'Voting.sum_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.sum_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortSumLow.lean
+'Voting.sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortRoot.lean
+'Voting.sumTarget_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortSumLimit.lean
+'Voting.sum_upper_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.middle_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortBallots.lean
+'Voting.short_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking AnyReal.lean
+'Voting.step_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.step_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.logWindow_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking AnyPrice.lean
+'Voting.price_sum_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.price_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking AnySingle.lean
+'Voting.single_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.single_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.single_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking AnyUpper.lean
+'Voting.price_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.price_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.price_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking AnyTotal.lean
+'Voting.family_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking AnyLower.lean
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+'Voting.family_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking AnyPower.lean
+'Voting.unknown_power' depends on axioms: [propext, Classical.choice, Quot.sound]
