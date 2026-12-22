@@ -149,3 +149,9 @@ PowerValue.lean
 PowerCompact.lean
 PowerLower.lean
 FullPrice.lean
+CertPoly.lean
+CertData.lean
+CertStep.lean
+CertGap.lean
+CertGuide.lean
+CertTubes.lean
