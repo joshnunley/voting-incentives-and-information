@@ -168,3 +168,11 @@ CoverRun101.lean
 CoverRun110.lean
 CoverRun111.lean
 CoverMain.lean
+GenSample.lean
+GenMix.lean
+GenModel.lean
+GenLists.lean
+GenAtoms.lean
+GenRound.lean
+GenReduce.lean
+GenCore.lean
