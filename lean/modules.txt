@@ -118,3 +118,10 @@ ShortSumLow.lean
 ShortRoot.lean
 ShortSumLimit.lean
 ShortBallots.lean
+AnyReal.lean
+AnyPrice.lean
+AnySingle.lean
+AnyUpper.lean
+AnyTotal.lean
+AnyLower.lean
+AnyPower.lean
