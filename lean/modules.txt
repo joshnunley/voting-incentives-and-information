@@ -183,3 +183,5 @@ GenUpper.lean
 GenCritical.lean
 GenDual.lean
 GenSmooth.lean
+GenElect.lean
+GenProfile.lean
