@@ -620,3 +620,66 @@ Checking TopLimit.lean
 
 Checking MixedNorms.lean
 'Voting.mixed_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking HighData.lean
+
+Checking HighCheck.lean
+
+Checking HighValue.lean
+'Voting.high_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.high_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.high_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.low_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Strategy.lean
+'Voting.truthful_domains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.strict_utilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Budgets.lean
+'Voting.budget_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.uniform_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.no_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Weights.lean
+'Voting.kappa_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.limitWeight_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.truncation_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.limitWeight_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking NearOne.lean
+'Voting.optimal_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.near_one_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.fixed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GenBranch.lean
+'Voting.Gen.finite_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Explicit.lean
+'Voting.Triple.explicit_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking GridSolve.lean
+'Three.Bellman.uniform_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Grid.converged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.Bellman.Grid.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.explicit_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Endpoints.lean
+'Voting.common_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.normPrice_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.Triple.three_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking SingleConst.lean
+'Voting.singleTarget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.singleTarget_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking KnownPower.lean
+'Voting.known_power_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ShortLeading.lean
+'Voting.short_sum_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.short_range_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking LastDigits.lean
+'Voting.allPowersConst_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.figure_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.frontier_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
