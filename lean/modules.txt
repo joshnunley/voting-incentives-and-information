@@ -140,3 +140,12 @@ PackedLines.lean
 LowSteps.lean
 LowData.lean
 LowCheck.lean
+LowBound.lean
+PowerRanks.lean
+PowerMix.lean
+PowerUpper.lean
+PowerRaw.lean
+PowerValue.lean
+PowerCompact.lean
+PowerLower.lean
+FullPrice.lean

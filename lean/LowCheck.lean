@@ -57,6 +57,15 @@ def stepTest (j : ℕ) : Bool :=
   Nat.ble (ranks.getD (positions.getD j 0) 0) (j + 2) && small P &&
     every (fun k => line P (ent F k) (k * ent F k + ent Q k + allowance (ent F) k)) 321
 
+theorem step_parts {j : ℕ} (h : stepTest j = true) : small (tables.getD j 0) = true ∧
+    every (fun k => line (tables.getD j 0) (ent (rewards.getD (positions.getD j 0) 0) k)
+      (k * ent (rewards.getD (positions.getD j 0) 0) k + ent (tables.getD (j + 1) 0) k +
+        allowance (ent (rewards.getD (positions.getD j 0) 0)) k)) 321 = true := by
+  unfold stepTest at h
+  extract_lets F Q P at h
+  rw [Bool.and_eq_true, Bool.and_eq_true] at h
+  exact ⟨h.1.2, h.2⟩
+
 /-- Test of the last table. -/
 def tailTest : Bool :=
   let F := rewards.getD (positions.getD 105 0) 0
