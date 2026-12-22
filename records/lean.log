@@ -454,3 +454,60 @@ Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoal
 
 Checking AnyPower.lean
 'Voting.unknown_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking NormList.lean
+
+Checking NormElection.lean
+'Voting.typed_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking NormLayer.lean
+
+Checking NormMix.lean
+
+Checking NormUpper.lean
+'Voting.norm_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking NormMax.lean
+
+Checking NormLower.lean
+'Voting.norm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking NormFrontier.lean
+'Voting.full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking NormOne.lean
+
+Checking RecipConst.lean
+
+Checking EnvelopeList.lean
+
+Checking PackedLines.lean
+
+Checking LowSteps.lean
+
+Checking LowData.lean
+
+Checking LowCheck.lean
+
+Checking LowBound.lean
+'Voting.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking PowerRanks.lean
+
+Checking PowerMix.lean
+
+Checking PowerUpper.lean
+
+Checking PowerRaw.lean
+
+Checking PowerValue.lean
+
+Checking PowerCompact.lean
+
+Checking PowerLower.lean
+
+Checking FullPrice.lean
+'Voting.full_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.two_powers_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.allPowersConst_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voting.allPowersConst_formula' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -30,8 +30,8 @@ The last command performs a full replay. It runs the exact checks and cross-chec
 
 * **Unconditional Lean results** include the weighted contraction and bounded fixed point for each real parameter, the algebra of the three-name representation, the ticket transfer at the orbit interface, and the second-difference and box implications with their displayed hypotheses.
 * **Proof-relevant programs** establish finite inequalities for the two inputs. Identifying those inequalities with their quantified real versions requires Appendix A and the bridges below. The passing axiom audit cannot establish either input.
-* **Many-candidate results** and the passage from labeled ballots to the tables below are covered by the modules of [Section 7](#7-results-for-any-number-of-candidates). They include finite minimax, the labeled-ballot reduction, adjacent-swap paths, rational vertex selection and the asymptotic estimates of Sections 3 to 9 of the paper.
-* **Written arguments** are still required for Sections 10 and 11 of the paper and for the running-time statements. The literature and historical comparisons are not part of the formal development.
+* **Many-candidate results** and the passage from labeled ballots to the tables below are covered by the modules of [Section 7](#7-results-for-any-number-of-candidates). They include finite minimax, the labeled-ballot reduction, adjacent-swap paths, rational vertex selection and the asymptotic estimates of Sections 3 to 10 of the paper.
+* **Written arguments** are still required for Section 11 of the paper and for the running-time statements. The literature and historical comparisons are not part of the formal development.
 
 ## 1. From arbitrary ballots to the comparison class
 
@@ -156,7 +156,7 @@ For the reverse inequality use [Response.guarantee](lean/SharpRule.lean) at any 
 
 ## 6. Other calculations and limitations
 
-The following are the root-relative locations for Section 13, including the programs called from the supporting group. The [record](records/supporting.log) contains their output. No Lean theorem uses these outputs. The asymptotic results of Sections 3 to 9 have separate Lean proofs, listed in [Section 7](#7-results-for-any-number-of-candidates). The calculations for Sections 10 and 11 still require the recurrences, tail bounds, rounded relaxations and limiting arguments in the paper.
+The following are the root-relative locations for Section 13, including the programs called from the supporting group. The [record](records/supporting.log) contains their output. No Lean theorem uses these outputs. The asymptotic results of Sections 3 to 10 have separate Lean proofs, listed in [Section 7](#7-results-for-any-number-of-candidates). The calculations for Section 11 still require the recurrences, tail bounds, rounded relaxations and limiting arguments in the paper.
 
 * [tests/checks/ratios.py](tests/checks/ratios.py) brackets the constant $C$ with 160 steps, caps $1/j$ and terminal values $0,1/322$. It checks $2\sqrt C$ by squaring and brackets the common truthful factor between $1.34383420067599$ and $1.34383420067600$ by bounding the positive local maximum of the cubic in the uniform weight. The group examples and 18,564 finite grid lists test the construction.
 * [tests/checks/all_powers.py](tests/checks/all_powers.py) implements the all-powers upper comparisons. Slopes are in units of $2^{-50}$ and objectives in units of $1/(2^{50}Q)$. The transition at $i$ is the maximum over $k\ge i$ of the continuation at $k$ plus $(k-i)$ times the slope at $k$. The ordered hull drops a line only when its intersection order makes it redundant. The high-share pass uses $Q=8192$, indices through $5Q/4$ and a tail at position 16. Its three tests give $<.2687$ for low $X_2$, $<.265$ for high $X_1$ and $<.155$ when starting at two. The low-share pass uses $Q=1024$, positions 2 through 1,281 and 512 intervals in the power parameter. It rounds continuations down for the lower bound on the individual value, reciprocal square roots up for the target, and rewards up in the maximum. Both passes add $5/(4Q)$ for rounding the cumulative choices. The fourth bound is $<.2688$. The rational comparison for the surviving value gives $.26889709<V_1<.26889710$. The displayed numerical multiplier uses rounded printing. The small random test compares the hull to direct enumeration.
@@ -184,11 +184,15 @@ These modules start from the definitions of Section 2 of the paper. A [Profile](
 | Theorem 16 | [unknown_power](lean/AnyPower.lean) |
 | Theorem 17 and Corollary 18 | [three_all](lean/ThreeRanks.lean), [separation, tickets_truthful](lean/ThreeTickets.lean), [eight_all, tickets_all](lean/ThreeEight.lean), [truthful_value](lean/ThreeExact.lean) |
 | Proposition 19 and the table of finite values | [finite_program](lean/ThreeProgram.lean), [finite_maximizer](lean/ThreeRational.lean), [finite_table](lean/ThreeTable.lean) |
+| Theorem 20 and its formula for one norm | [full_norm](lean/NormFrontier.lean), [mixValue_single](lean/NormOne.lean) |
+| Theorem 21 | [full_price, two_powers_lower, allPowersConst_num, allPowersConst_formula](lean/FullPrice.lean) |
 
-**Scope.** Five points matter when comparing the statements.
+**Scope.** Seven points matter when comparing the statements.
 
 1. `truthful_value` keeps the hypotheses `Tests P` and `Subdivision P` of Section 4 above. All other results in the table have no numerical hypothesis. The finite values for 1 through 24 voters are checked by the Lean kernel from the lists in [tests/finite.json](tests/finite.json), without native code.
 2. `same_frontier` is uniform over families of norms that depend on the number of candidates. The hypothesis `Attained` says that the largest price at each rank is attained, which holds for every finite family.
 3. `short_sum` and `short_range` hold for all ballot lengths from one to the number of candidates at once. The factor tends to one uniformly in the length. Truthfulness is needed only on a domain that contains a multiple of every proper prefix.
 4. The proof of `unknown_power` differs from the paper. It does not use the exact constant for each single power. It bounds the least total price directly for three ranges of the exponent, with targets that are explicit in the exponent.
-5. The statements that an optimal rule can be computed in polynomial time are not formalized.
+5. `full_norm` is uniform over finite families of norms that depend on the number of candidates. The two reference ranks are `shortLen` and `longLen`, and `mixValue` is the quantity $W_m$ of the paper. `full_price` concerns all powers from one to infinity at once. It passes from finite families to all powers by compactness of the set of rules (`compact_family`).
+6. The proof of `full_price` does not use the grid calculations of the paper. [envelope_first and envelope_second](lean/EnvelopeList.lean) prove the bounds for the critical list by hand. [low_bound](lean/LowBound.lean) proves the bound for lists without a frequent favorite, with $.267$ in place of $.2688$, from integer tables in [LowData](lean/LowData.lean). The tables are computed when that file is compiled. [LowCheck](lean/LowCheck.lean) tests them in the Lean kernel, so the program that made the tables is not trusted.
+7. The statements that an optimal rule can be computed in polynomial time are not formalized.
