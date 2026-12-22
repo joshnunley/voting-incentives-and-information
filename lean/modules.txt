@@ -207,3 +207,5 @@ GridSolve.lean
 Endpoints.lean
 SingleConst.lean
 KnownPower.lean
+ShortLeading.lean
+LastDigits.lean
