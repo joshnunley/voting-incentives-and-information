@@ -116,3 +116,5 @@ ShortRangeLimit.lean
 ShortSum.lean
 ShortSumLow.lean
 ShortRoot.lean
+ShortSumLimit.lean
+ShortBallots.lean
