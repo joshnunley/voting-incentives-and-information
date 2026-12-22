@@ -190,3 +190,6 @@ GenSingle.lean
 GenOne.lean
 TopList.lean
 TopConst.lean
+TopNorm.lean
+TopValue.lean
+TopLimit.lean
