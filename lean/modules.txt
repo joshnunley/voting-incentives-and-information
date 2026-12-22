@@ -180,3 +180,6 @@ GenFixed.lean
 GenBallot.lean
 GenRespond.lean
 GenUpper.lean
+GenCritical.lean
+GenDual.lean
+GenSmooth.lean
