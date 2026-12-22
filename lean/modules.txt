@@ -185,3 +185,4 @@ GenDual.lean
 GenSmooth.lean
 GenElect.lean
 GenProfile.lean
+GenFamily.lean
