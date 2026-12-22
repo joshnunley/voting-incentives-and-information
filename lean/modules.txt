@@ -205,3 +205,5 @@ GenBranch.lean
 Explicit.lean
 GridSolve.lean
 Endpoints.lean
+SingleConst.lean
+KnownPower.lean
