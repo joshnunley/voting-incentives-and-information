@@ -1,6 +1,6 @@
 import FullBoth
 
-/-! # Several balanced domains at once (Proposition 10) -/
+/-! # Several balanced domains at once (Proposition 11) -/
 
 noncomputable section
 open scoped ENNReal
@@ -182,7 +182,7 @@ theorem many_sufficient {m : ℕ} [NeZero m] {D : Λ → Domain m} {g : Λ → �
     exact ⟨_, (hz l₀).1, fun l u hu a => (hz l).2 _ (hd l) u hu a (h l u hu a)⟩)
   exact ⟨f, hf, fun l => (distortion_le_iff hf (div_pos hs (hd l))).mpr (h l)⟩
 
-/-- **Proposition 10 (portfolio criterion).** Finitely many balanced domains with rank caps
+/-- **Proposition 11 (portfolio criterion).** Finitely many balanced domains with rank caps
 `1/j ≤ g_{lj} ≤ 1` and both flat prefix assignments have a single rule with distortions
 `(1+o(1))√m/d_l` if and only if every finite list has value at most `1/4`. -/
 theorem portfolio {D : Λ → ∀ m, Domain m} {g : Λ → ℕ → ℝ} {d : Λ → ℝ}
@@ -309,7 +309,7 @@ theorem wide_value : ∃ m, ¬ ListBound (manyReward pairCap pairTarget) m (1 / 
     rw [← hb2, hcdef]; ring
   linarith
 
-/-- **Proposition 10, final claim.** No rule attains both the unit-sum optimum and the
+/-- **Proposition 11, final claim.** No rule attains both the unit-sum optimum and the
 balanced optimum to leading order. -/
 theorem no_wide_rule : ¬ ∃ f : ∀ m, Rule m, (∀ m, 0 < m → (f m).Valid) ∧
     ∀ ε : ℝ, 0 < ε → ∀ᶠ m : ℕ in atTop,
@@ -349,7 +349,7 @@ def budget (T : ℝ) (m : ℕ) : Domain m := {u | (∀ a, u a ≤ 1) ∧ 1 ≤ �
 /-- The caps `min(1, T/j)` with positions counted from zero. -/
 def budgetCap (T : ℝ) (j : ℕ) : ℝ := min 1 (T / (j + 1))
 
-/-- The example after Theorem 6: utility budgets between one and `T`. -/
+/-- The example after Theorem 7: utility budgets between one and `T`. -/
 theorem budget_optimal {m : ℕ} [NeZero m] {T : ℝ} (hT : 1 ≤ T) :
     ENNReal.ofReal (2 * √(m * capValue (budgetCap T) m) - 10 * (m:ℝ) ^ (1 / 4 : ℝ)) ≤
         optimal (budget T m) ∧

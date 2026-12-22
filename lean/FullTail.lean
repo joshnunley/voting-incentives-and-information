@@ -1,6 +1,6 @@
 import FullList
 
-/-! # The tail inequality for two normalizations (Lemma 9)
+/-! # The tail inequality for two normalizations (Lemma 10)
 
 Positions are counted from zero after the first rank has been removed, so position
 `i` is rank `i + 2` of the ballot. -/
@@ -65,7 +65,7 @@ theorem overtake {a b s T Y x : ℝ} (hs : 0 ≤ s) (hb : 0 ≤ b) (hab : b ≤ 
   refine le_of_mul_le_mul_left ?_ hs1
   linarith
 
-/-- The induction behind Lemma 9. After `s` steps the cumulative weight is `Y` and the
+/-- The induction behind Lemma 10. After `s` steps the cumulative weight is `Y` and the
 steps have total square `T`. -/
 theorem tail_state {a b : ℝ} (hb : 0 ≤ b) (hab : b ≤ a) (h2 : a ^ 2 ≤ 2 * b ^ 2) (k s : ℕ)
     {Y T : ℝ} (hY : 0 ≤ Y) (hYb : Y ≤ b) (hT0 : 0 ≤ T) (hT : Y ^ 2 ≤ s * T)
@@ -159,7 +159,7 @@ theorem tail_state {a b : ℝ} (hb : 0 ≤ b) (hab : b ≤ a) (h2 : a ^ 2 ≤ 2 
         rw [max_eq_right, mul_zero]
         exact max_le (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)) (by linarith)
 
-/-- **Lemma 9 (tail inequality).** For `b ≤ a ≤ √2 b` and nonnegative weights on the ranks
+/-- **Lemma 10 (tail inequality).** For `b ≤ a ≤ √2 b` and nonnegative weights on the ranks
 from two onward, `∑ x_j max{(a - X_j)/j, b - X_j, 0} ≤ b²/2`. -/
 theorem tail_inequality {a b : ℝ} (hb : 0 ≤ b) (hab : b ≤ a) (h2 : a ≤ √2 * b) (k : ℕ)
     (x : ℕ → ℝ) (hx : ∀ j, 0 ≤ x j) :

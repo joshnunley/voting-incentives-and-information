@@ -156,14 +156,14 @@ theorem back_attained (k s : ℕ) (z : ℝ) (hz : 0 ≤ z) :
       field_simp
       ring
 
-/-- **Lemma 4, first part.** The recursion bounds every list. -/
+/-- **Lemma 5, first part.** The recursion bounds every list. -/
 theorem capValue_bound (m : ℕ) {d : ℝ} (hd : 0 ≤ d) :
     ListBound (capReward g d) m (d ^ 2 * capValue g m) := by
   intro x hx
   have := score_le_back hg ha m 0 d x hx
   simpa [max_eq_left hd, capValue] using this
 
-/-- **Lemma 4, first part.** The recursion value is attained by a list. -/
+/-- **Lemma 5, first part.** The recursion value is attained by a list. -/
 theorem capValue_attained (m : ℕ) : ∃ x : ℕ → ℝ, (∀ j, 0 ≤ x j) ∧ (∀ j, cum x j ≤ 1) ∧
     (∀ j, m ≤ j → x j = 0) ∧ score (capReward g 1) m x = capValue g m := by
   obtain ⟨x, hx, hc, hs, he⟩ := back_attained hg ha m 0 1 zero_le_one
@@ -239,7 +239,7 @@ theorem back_close (h₁ : ∀ j, g j ≤ 1) (k s l : ℕ) :
     push_cast
     linarith
 
-/-- **Lemma 4, second part.** Truncating to `r` positions loses at most `1/(2(r+1))`. -/
+/-- **Lemma 5, second part.** Truncating to `r` positions loses at most `1/(2(r+1))`. -/
 theorem capValue_truncate (h₁ : ∀ j, g j ≤ 1) {r m : ℕ} (hr : r ≤ m) :
     0 ≤ capValue g m - capValue g r ∧ capValue g m - capValue g r ≤ 1 / (2 * (r + 1)) := by
   obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le hr

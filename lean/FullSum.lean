@@ -1,7 +1,7 @@
 import FullCaps
 import FullIntegral
 
-/-! # Unit sum (Proposition 7) -/
+/-! # Unit sum (Proposition 8) -/
 
 noncomputable section
 open scoped ENNReal
@@ -47,7 +47,7 @@ theorem unitSum_flat {k : ℕ} (hk : 0 < k) : Flat (unitSum m) k (1 / (k:ℝ)) :
   rw [flat_sum, hS]
   field_simp
 
-/-- **Proposition 7.** For unit sum the optimal distortion is between `κ√m - 10` and `κ√m`. -/
+/-- **Proposition 8.** For unit sum the optimal distortion is between `κ√m - 10` and `κ√m`. -/
 theorem unit_sum_optimal [NeZero m] :
     ENNReal.ofReal (kappa * √m - 10) ≤ optimal (unitSum m) ∧
       optimal (unitSum m) ≤ ENNReal.ofReal (kappa * √m) := by

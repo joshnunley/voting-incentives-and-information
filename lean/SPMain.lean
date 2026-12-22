@@ -114,7 +114,7 @@ theorem front_bounds {C : ∀ m, Rule m → Prop} (hC : Between C) {D : ∀ m, D
     · exact (h₁ θ hθ hθ₁).mono fun m hm => hm.1 hp
     · exact (h₁ θ hθ hθ₁).mono fun m hm => hm.2 hp (D m) (hD m).2
 
-/-- **Theorem 11 (strategyproof frontier), for every class of restricted rules.** -/
+/-- **Theorem 12 (strategyproof frontier), for every class of restricted rules.** -/
 theorem restricted_frontier {C : ∀ m, Rule m → Prop} (hC : Between C) {D : ∀ m, Domain m}
     (hD : RangeLike D) {η ξ : ℝ} (hη : 0 ≤ η) (hξ : 0 ≤ ξ) :
     Attainable C D η ξ ↔ ∃ B H A : ℝ, 0 ≤ B ∧ 0 ≤ H ∧ 0 ≤ A ∧ B + H + A = 1 ∧

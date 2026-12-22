@@ -1,6 +1,6 @@
 import FullElection
 
-/-! # Candidate groups (Lemma 5)
+/-! # Candidate groups (Lemma 6)
 
 Position `i < r` has its own group of `k i` candidates and `f` further candidates form
 a pool. A voter is a choice of one member from each group. The ballot lists the chosen
@@ -173,7 +173,7 @@ theorem ballot_sum (e x : Fin r → ℝ) (t : Choice k) (a : Name k f) :
 
 end
 
-/-- **Lemma 5 (candidate groups).** Let `x` be weights on `r` positions, `e` prefix
+/-- **Lemma 6 (candidate groups).** Let `x` be weights on `r` positions, `e` prefix
 heights, `d` targets and `σ > 0`. Take groups with `k i ≥ 1 + σ ∑_{j ≥ i} e j x j` and a
 pool of `f` names, so that all names together number `m`. If the pool is large enough,
 there is one profile on which every lottery `p` leaves some position `j`, utilities in

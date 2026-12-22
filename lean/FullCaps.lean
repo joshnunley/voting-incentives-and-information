@@ -1,23 +1,23 @@
 import FullLottery
 import FullGroups
 
-/-! # Rank caps (Theorem 6)
+/-! # Rank caps (Theorem 7)
 
-Lemma 5 applied to an arbitrary list, then to the maximizing list of one domain. -/
+Lemma 6 applied to an arbitrary list, then to the maximizing list of one domain. -/
 
 noncomputable section
 open scoped ENNReal
 namespace Voting
 variable {m : ℕ}
 
-/-- The tail sums `D_i` of Lemma 5. -/
+/-- The tail sums `D_i` of Lemma 6. -/
 def tail {r : ℕ} (e x : Fin r → ℝ) (i : Fin r) : ℝ := ∑ j with i ≤ j, e j * x j
 
 theorem tail_nonneg {r : ℕ} {e x : Fin r → ℝ} (he : ∀ j, 0 ≤ e j) (hx : ∀ j, 0 ≤ x j)
     (i : Fin r) : 0 ≤ tail e x i :=
   Finset.sum_nonneg fun j _ => mul_nonneg (he j) (hx j)
 
-/-- **Lemma 5 for any list.** The group sizes are chosen by rounding. -/
+/-- **Lemma 6 for any list.** The group sizes are chosen by rounding. -/
 theorem groups_profile {r : ℕ} {D : Fin r → Domain m} {e d x : Fin r → ℝ} (he : ∀ j, 0 ≤ e j)
     (hd : ∀ j, 0 ≤ d j) (hx : ∀ j, 0 ≤ x j) (hD : ∀ j, Flat (D j) (j + 1) (e j))
     (hD' : ∀ j, ∀ k : ℕ, r ≤ k → k ≤ m → Flat (D j) k (1 / (k : ℝ))) {σ : ℝ} (hσ : 0 < σ)
@@ -272,7 +272,7 @@ theorem sqrt_truncate (h₁ : ∀ j, g j ≤ 1) (h₀ : 1 ≤ g 0) {r m : ℕ} (
     exact capValue_ge hg ha h₀ l
   exact sqrt_close hC (back_bounds hg ha r 0).1 r m (capValue_truncate hg ha h₁ hr).2
 
-/-- **The upper bound of Theorem 6**, at every finite `m`. -/
+/-- **The upper bound of Theorem 7**, at every finite `m`. -/
 theorem caps_upper [NeZero m] {D : Domain m} (h₀ : 1 ≤ g 0) (hcap : Capped D g)
     (hsum : ∀ u ∈ D, (∀ a, 0 ≤ u a) → 1 ≤ ∑ a, u a) :
     ∃ f : Rule m, f.Valid ∧ Meets f D (2 * √(m * capValue g m)) := by
@@ -301,7 +301,7 @@ theorem caps_upper [NeZero m] {D : Domain m} (h₀ : 1 ≤ g 0) (hcap : Capped D
   exact ⟨f, hf, h ()⟩
 
 omit hg in
-/-- **Theorem 6 (rank caps).** Utilities are balanced, capped by `g` with
+/-- **Theorem 7 (rank caps).** Utilities are balanced, capped by `g` with
 `1/j ≤ g_j ≤ 1` at rank `j`, and both kinds of flat prefixes are allowed. The implied
 constant is `10` for every `m` and every list of caps. -/
 theorem rank_caps [NeZero m] {D : Domain m} (hlow : ∀ j : ℕ, 1 / ((j:ℝ) + 1) ≤ g j)

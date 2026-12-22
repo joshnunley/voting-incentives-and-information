@@ -2,7 +2,7 @@ import FullModel
 import FullMinimax
 import FullList
 
-/-! # A sufficient lottery on every profile (Lemma 3) -/
+/-! # A sufficient lottery on every profile (Lemma 4) -/
 
 noncomputable section
 namespace Voting
@@ -97,7 +97,7 @@ theorem expected_sum (q : Fin m → ℝ) (u : Fin n → Util m) :
 def Capped (D : Domain m) (g : ℕ → ℝ) : Prop :=
   ∀ (p : Ballot m) (u : Util m), u ∈ D → Consistent p u → ∀ a, u a ≤ g (p a)
 
-/-- **Lemma 3 (a sufficient lottery).** A bound `F` on the list objective and a
+/-- **Lemma 4 (a sufficient lottery).** A bound `F` on the list objective and a
 baseline lottery of welfare at least `p₀` give one measure that meets every target
 in every domain, at total mass `L + F/(L p₀)`. -/
 theorem sufficient [NeZero m] (hn : 0 < n) {Λ : Type*} [Fintype Λ] [Nonempty Λ]
@@ -164,7 +164,7 @@ theorem uniform_welfare (hn : 0 < n) {D : Domain m} {P : Profile n m} {u : Fin n
   calc (m:ℝ)⁻¹ * n = ∑ _i : Fin n, (m:ℝ)⁻¹ := by simp [mul_comm]
     _ ≤ _ := Finset.sum_le_sum fun i _ => h i
 
-/-- The least mass in Lemma 3 is `2 √(F/p₀)`. -/
+/-- The least mass in Lemma 4 is `2 √(F/p₀)`. -/
 theorem best_mass {F p₀ : ℝ} (hF : 0 < F) (hp : 0 < p₀) :
     0 < Real.sqrt (F / p₀) ∧
       Real.sqrt (F / p₀) + F / (Real.sqrt (F / p₀) * p₀) = 2 * Real.sqrt (F / p₀) := by

@@ -1,6 +1,6 @@
 import FullCaps
 
-/-! # Unit range and binary utilities (Proposition 8) -/
+/-! # Unit range and binary utilities (Proposition 9) -/
 
 noncomputable section
 open scoped ENNReal
@@ -191,7 +191,7 @@ theorem range_profile {K N r : ℕ} (hK : 0 < K) (hN : 2 ≤ N) (hr : 0 < r) (hr
   · rw [hwel]
     exact div_pos ha (by rw [hcardI]; positivity)
 
-/-- **Proposition 8, lower bound**, for binary utilities. -/
+/-- **Proposition 9, lower bound**, for binary utilities. -/
 theorem binary_lower (hm : 0 < m) :
     ENNReal.ofReal (√(2 * m) - 3 * (m:ℝ) ^ (1 / 4 : ℝ)) ≤ optimal (binary m) := by
   have hmR : (1:ℝ) ≤ m := by exact_mod_cast hm
@@ -276,7 +276,7 @@ theorem binary_lower (hm : 0 < m) :
 theorem capped_one (D : Domain m) (h : ∀ u ∈ D, (∀ a, 0 ≤ u a) → u ∈ balanced m) :
     Capped D (fun _ => 1) := fun _ u hu hc a => (h u hu hc.1).1 a
 
-/-- **Proposition 8.** For every domain that contains the binary utilities and whose
+/-- **Proposition 9.** For every domain that contains the binary utilities and whose
 nonnegative members are balanced, the optimal distortion lies between
 `√(2m) - 3 m^{1/4}` and `√(2m)`. -/
 theorem unit_range_optimal [NeZero m] {D : Domain m} (hb : binary m ⊆ D)

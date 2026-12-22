@@ -53,7 +53,7 @@ theorem posPart_convex {a b s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) :
 weakly above `a` on ballot `i`, and `k i l a` bounds the utility at stake. If the
 weighted shortfall on each ballot is at most `V i` when the measure copies the
 weights, some measure of mass `L` keeps every total shortfall below
-`(∑ V i) / L`. This is the minimax step of Lemma 3. -/
+`(∑ V i) / L`. This is the minimax step of Lemma 4. -/
 theorem response {I C Λ : Type*} [Fintype I] [Fintype C] [Nonempty C] [Fintype Λ] [Nonempty Λ]
     (A : I → C → Finset C) (k : I → Λ → C → ℝ) (hk : ∀ i l a, 0 ≤ k i l a) (d : Λ → ℝ)
     {L : ℝ} (hL : 0 < L) (V : I → ℝ)
