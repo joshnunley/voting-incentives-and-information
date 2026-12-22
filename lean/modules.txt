@@ -194,3 +194,6 @@ TopNorm.lean
 TopValue.lean
 TopLimit.lean
 MixedNorms.lean
+HighData.lean
+HighCheck.lean
+HighValue.lean
