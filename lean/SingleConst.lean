@@ -445,7 +445,7 @@ theorem singleCost_eq {m : ℕ} (hm : 2 ≤ m) {q c : ℝ} (hq : 0 ≤ q) (hq₁
     singleCost m q c = c / singleTarget m q := by
   rw [singleCost_homogeneous (by omega) hq hq₁ hc, singleTarget, div_div_eq_mul_div, div_one]
 
-/-- **The first estimate in (poweruniform).** The squared target is `O(q + 1 / log m)`, uniformly
+/-- **The first estimate in (23).** The squared target is `O(q + 1 / log m)`, uniformly
 for all powers. -/
 theorem singleTarget_bound : ∃ C, 0 < C ∧ ∀ᶠ m : ℕ in atTop, ∀ q : ℝ, 0 ≤ q → q ≤ 1 →
     singleTarget m q ^ 2 ≤ C * (q + 1 / Real.log m) := by
@@ -511,7 +511,7 @@ theorem singleTarget_bound : ∃ C, 0 < C ∧ ∀ᶠ m : ℕ in atTop, ∀ q : �
     rw [h₅]
     linarith
 
-/-- **The second estimate in (poweruniform).** Uniformly for `(log m) ^ (-1/3) ≤ q ≤ 1` the target is
+/-- **The second estimate in (23).** Uniformly for `(log m) ^ (-1/3) ≤ q ≤ 1` the target is
 asymptotic to the constant `c(q)` of the corollary on power norms. -/
 theorem singleTarget_asymptotic {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∀ q : ℝ,
     Real.log m ^ (-(1 / 3) : ℝ) ≤ q → q ≤ 1 →

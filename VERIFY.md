@@ -30,7 +30,7 @@ The last command performs a full replay. It runs the exact checks and cross-chec
 
 * **Both inputs are theorems in Lean** for the concrete polynomial guide: [tests](lean/CertTubes.lean) and [subdivision](lean/CoverMain.lean). The numerical tests in these proofs are evaluated by the Lean kernel, without native code. [exact_value and finite_rate](lean/CoverMain.lean) state Theorems 24 and 27 for actual voting rules without a numerical hypothesis.
 * **The Python programs** check the same two inputs independently of Lean. Reading their output as real inequalities uses Appendix A and the bridges below. The Lean proofs do not use this output.
-* **Many-candidate results** and the passage from labeled ballots to the tables below are covered by the modules of [Section 7](#7-results-for-any-number-of-candidates). They include finite minimax, the labeled-ballot reduction, adjacent-swap paths, rational vertex selection and the asymptotic estimates of Sections 3 to 11 of the paper.
+* **Many-candidate results** and the passage from labeled ballots to the tables below are covered by the modules of [Section 7](#7-results-for-any-number-of-candidates). They include finite minimax, the labeled-ballot reduction, adjacent-swap paths, rational vertex selection and the asymptotic estimates of Sections 3 to 11 of the paper. A second table there lists the statements outside the numbered results.
 * **Written arguments** are still required for the running-time statements. The literature and historical comparisons are not part of the formal development.
 
 ## 1. From arbitrary ballots to the comparison class
@@ -158,7 +158,7 @@ The weights in [ElectionData](lean/ElectionData.lean) for this argument alone ar
 
 For the reverse inequality use [Response.guarantee](lean/SharpRule.lean) at any nonnegative real masses summing to eight and [Response.truthful](lean/TruthfulRule.lean) with the ballot mass $8/n$. For the latter orient the sincere order ABC. A deviation contributes that much to exactly one first count and to each pair it ranks forward, and zero to the other counts. These inputs obey the weaker inequalities in the Lean statement. [Paper](lean/Paper.lean) collects the quantified comparisons. This determines a uniform guarantee even for separately optimized rules at every size.
 
-[tests/rule.py](tests/rule.py) is a **different, approximate rule** using $e_0$ and the translated guide. The jumps at $p,q$ are removed, preserving monotonicity, and the total translation is below $2\cdot10^{-13}$. Each probability changes by less than $1.1\cdot10^{-9}$ from the optimal rule. Summing the three welfare errors gives distortion below $1.583336672$ by Appendix A. The exact-arithmetic comparisons in the file and the analytic error argument support that bound. The three printed floating-point examples and the swap tests in the replay are diagnostics.
+[tests/rule.py](tests/rule.py) is a **different, approximate rule** using $e_0$ and the translated guide. The jumps at $p,q$ are removed, preserving monotonicity, and the total translation is below $2\cdot10^{-13}$. Each probability changes by less than $1.1\cdot10^{-9}$ from the optimal rule. Summing the three welfare errors gives distortion below $1.583336672$ by Appendix A. [explicit_rule](lean/Explicit.lean) proves these statements in Lean for the same rule, and [explicit_rational](lean/GridSolve.lean) proves that the formula of the program gives rational probabilities. The exact-arithmetic comparisons in the file check the bound independently. The three printed floating-point examples and the swap tests in the replay are diagnostics.
 
 ## 6. Other calculations and limitations
 
@@ -178,34 +178,54 @@ These modules start from the definitions of Section 2 of the paper. A [Profile](
 
 | Paper | Lean |
 | --- | --- |
-| Theorem 1, first row | [unit_sum_leading](lean/FullSum.lean), [unit_range_leading](lean/FullBoth.lean) |
+| Theorem 1, first row, and the constants (1) | [unit_sum_leading](lean/FullSum.lean), [unit_range_leading](lean/FullBoth.lean), [expConst_digits, kappa_digits](lean/Weights.lean) |
 | Theorem 1, second row | [restricted_unit_sum, restricted_unit_range](lean/SPTable.lean) |
 | Theorem 2 | [one_rule, one_rule_leading](lean/FullBoth.lean), [restricted_pair, common_relaxation](lean/SPMain.lean) |
 | Theorem 3 | the statements for `Between C` in [SPMain](lean/SPMain.lean) and [SPTable](lean/SPTable.lean) |
 | Lemmas 4 to 6, Theorem 7 | [sufficient, best_mass](lean/FullLottery.lean), [capValue_isGreatest, capValue_truncate](lean/FullList.lean), [candidate_groups](lean/FullGroups.lean), [rank_caps](lean/FullCaps.lean) |
 | Propositions 8, 9 and 11, Lemma 10 | [unit_sum_optimal](lean/FullSum.lean), [unit_range_optimal](lean/FullRange.lean), [portfolio, no_wide_rule](lean/FullPortfolio.lean), [tail_inequality](lean/FullTail.lean) |
 | Theorem 12 | [restricted_frontier](lean/SPMain.lean) |
-| Theorem 13 | [short_sum](lean/ShortBallots.lean), [short_range](lean/ShortRangeLimit.lean) |
+| Theorem 13 | [short_sum](lean/ShortBallots.lean), [short_range](lean/ShortRangeLimit.lean), [short_sum_leading, short_range_leading](lean/ShortLeading.lean) |
 | Theorem 14, Corollary 15 | [same_frontier](lean/SameFrontier.lean), [power_norms](lean/PowerFrontier.lean), [power_optimal](lean/SPTable.lean) |
 | Theorem 16 | [unknown_power](lean/AnyPower.lean) |
+| The two uniform estimates (23) in the proof of Theorem 16 | [singleTarget_bound, singleTarget_asymptotic](lean/SingleConst.lean), [known_power_target, known_power_uniform](lean/KnownPower.lean) |
 | Theorem 17 and Corollary 18 | [three_all](lean/ThreeRanks.lean), [separation, tickets_truthful](lean/ThreeTickets.lean), [eight_all, tickets_all](lean/ThreeEight.lean), [truthful_value](lean/ThreeExact.lean) |
 | Theorems 24 and 27 | [exact_value, finite_rate](lean/CoverMain.lean) |
 | Proposition 19 and the table of finite values | [finite_program](lean/ThreeProgram.lean), [finite_maximizer](lean/ThreeRational.lean), [finite_table](lean/ThreeTable.lean) |
 | Theorem 20 and its formula for one norm | [full_norm](lean/NormFrontier.lean), [mixValue_single](lean/NormOne.lean) |
-| Theorem 21 | [full_price, two_powers_lower, allPowersConst_num, allPowersConst_formula](lean/FullPrice.lean) |
+| Theorem 21 | [full_price, two_powers_lower, allPowersConst_formula](lean/FullPrice.lean), [allPowersConst_digits](lean/LastDigits.lean) |
+| The bounds (32) and (33), the table of finite bounds and the step for every share in the proof of Theorem 21 | [low_check, high_checks, high_table, high_mixture](lean/HighValue.lean) |
 | Theorem 14 when each voter may use a different norm (Section 11) | [mixed_frontier](lean/MixedNorms.lean) |
 | Theorem 22 | [arbitrary_norms, arbitrary_norms_power](lean/GenFamily.lean) |
 | The formula of Theorem 22 for one scenario, and the example $\sqrt{2m}$ | [genValue_one](lean/GenSingle.lean), [one_scenario, own_power](lean/GenOne.lean) |
 | Corollary 23 | [top_norm, top_norm_constant](lean/TopLimit.lean), [topConst_attained](lean/TopConst.lean), [topF_formula](lean/TopList.lean) |
+
+The following statements appear in the text or in Appendix A outside the numbered results.
+
+| Paper | Lean |
+| --- | --- |
+| Section 2, strategyproofness through prefixes in every domain that contains a multiple of each proper prefix | [truthful_of_ordinal, truthful_iff, truthful_domains](lean/Strategy.lean) |
+| Section 2, strict utilities give the same distortion | [strict_utilities](lean/Strategy.lean) |
+| Section 4, the limiting list, its first two entries and the loss of every fixed truncation | [limitWeight_attains, limitWeight_strict, limitWeight_digits, truncation_strict](lean/Weights.lean) |
+| Section 3, budgets on total utility and their two ends | [budget_optimal, budget_ends, uniform_list](lean/Budgets.lean) |
+| Section 6, the common relaxation $1.3438342\ldots$ and the critical share | [common_iff, critShare_max, common_threshold](lean/Endpoints.lean) |
+| The curve and the point in the figure of Section 1 | [frontier_curve, figure_digits](lean/LastDigits.lean) |
+| Section 9, no bounded number of fair bits suffices | [no_bits](lean/Budgets.lean) |
+| Section 9, the displayed digits and the gap found by five profiles | [three_digits](lean/Endpoints.lean) |
+| Section 10, the optimal cost for a power near one and for a fixed power | [value_change, optimal_change, near_one_better, fixed_power](lean/NearOne.lean) |
+| Section 11, the prices at the two endpoints | [normPrice_convex, normPrice_endpoints](lean/Endpoints.lean) |
+| Section 11, the inequality for the scalar minimization | [finite_branch](lean/GenBranch.lean) |
+| Appendix A, the explicit rule of `rule.py` with its distortion and its distance from the optimal rule | [explicit_rule](lean/Explicit.lean), [explicit_rational](lean/GridSolve.lean) |
+| Appendix A, the error of the grid iteration and of the computed root | [Grid.contract, Grid.loss, Grid.error, Grid.converged, root_interval, Grid.root](lean/GridSolve.lean) |
 
 **Scope.** Nine points matter when comparing the statements.
 
 1. `truthful_value` has the hypotheses `Tests P` and `Subdivision P` of Sections 3 and 4 above. `exact_value` applies it to the concrete guide, for which both are proved. No other result in the table has a numerical hypothesis. The finite values for 1 through 24 voters are checked by the Lean kernel from the lists in [tests/finite.json](tests/finite.json), without native code.
 2. `same_frontier` is uniform over families of norms that depend on the number of candidates. The hypothesis `Attained` says that the largest price at each rank is attained, which holds for every finite family. `mixed_frontier` has the same hypothesis for the individual norms of all collections.
 3. `short_sum` and `short_range` hold for all ballot lengths from one to the number of candidates at once. The factor tends to one uniformly in the length. Truthfulness is needed only on a domain that contains a multiple of every proper prefix.
-4. The proof of `unknown_power` differs from the paper. It does not use the exact constant for each single power. It bounds the least total price directly for three ranges of the exponent, with targets that are explicit in the exponent.
+4. The proof of `unknown_power` differs from the paper. It bounds the least total price directly for three ranges of the exponent, with targets that are explicit in the exponent. The two estimates that the paper uses at this point are proved separately. `singleTarget` is the quantity $c_m(q)$ and `powerBest (1 - q)` is $c(q)$. `known_power_uniform` states what they mean for the optimal strategyproof distortion with a known power.
 5. `full_norm` is uniform over finite families of norms that depend on the number of candidates. The two reference ranks are `shortLen` and `longLen`, and `mixValue` is the quantity $W_m$ of the paper. `full_price` concerns all powers from one to infinity at once. It passes from finite families to all powers by compactness of the set of rules (`compact_family`).
-6. The proof of `full_price` does not use the grid calculations of the paper. [envelope_first and envelope_second](lean/EnvelopeList.lean) prove the bounds for the critical list by hand. [low_bound](lean/LowBound.lean) proves the bound for lists without a frequent favorite, with $.267$ in place of $.2688$, from integer tables in [LowData](lean/LowData.lean). The tables are computed when that file is compiled. [LowCheck](lean/LowCheck.lean) tests them in the Lean kernel, so the program that made the tables is not trusted.
+6. The proofs of the numerical bounds in Theorem 21 differ from the paper, which uses grid calculations. [envelope_first and envelope_second](lean/EnvelopeList.lean) prove the bounds for the critical list by hand, and `high_checks` derives (33) with the exact value of the first list. [low_bound](lean/LowBound.lean) proves the bound for lists without a frequent favorite from integer tables in [LowData](lean/LowData.lean). The three bounds of `high_table` use the tables in [HighData](lean/HighData.lean). The tables are computed when these files are compiled. [LowCheck](lean/LowCheck.lean) and [HighCheck](lean/HighCheck.lean) test them in the Lean kernel, so the program that made the tables is not trusted. `low_check` states (32) for the supremum itself. It gives $\le.267$, which is stronger than the bound $<.2688$ of the paper.
 7. `arbitrary_norms` concerns the exact least cost over all rules, for any family of scenarios, finite or not, that may depend on the number of candidates. A scenario is a nonempty set of norms, a choice between the domains with and without a zero last utility, and a target in $(0,1]$. `normValue` is the quantity $U_m$ of the paper. The numbers of active scenarios, positive steps and types are bounded by $R$, $R$ and $4R+1$, for any $R$ that tends to infinity with $R^2=o(\sqrt m)$. `arbitrary_norms_power` takes $R=\lfloor m^{\theta}\rfloor$ with $0<\theta<1/4$. The lower bound uses only utilities that are constant on a proper prefix and zero elsewhere.
 8. `top_norm` holds for every sequence of cutoffs $k$ with $k/\sqrt m\to\rho>0$. `topConst` is the minimum in Corollary 23, `topF` is the function $F$, `secondConst` is $D$ and `critCut` is $\rho_*$. The proof bounds the formula for one scenario directly from both sides, without passing to subsequences.
 9. The statements that an optimal rule can be computed in polynomial time are not formalized.

@@ -12,7 +12,7 @@ namespace Voting
 
 /-! ### The best common relaxation of the two guarantees -/
 
-/-- The condition of Theorem 4 with one common relaxation, in the form displayed in Section 5. -/
+/-- The condition of Theorem 12 with one common relaxation, in the form displayed in Section 6. -/
 theorem common_iff {ρ : ℝ} (hρ : 0 < ρ) : Common ρ ↔
     ∃ B, 0 ≤ B ∧ B ≤ 1 ∧ 4 / (27 * ρ ^ 3) ≤ B ^ 2 * (1 - B) - B / (4 * ρ ^ 2) := by
   have e : ∀ B : ℝ, 0 < B → (1 - (B + 1 / (4 * B * ρ ^ 2) + 4 / (27 * B ^ 2 * ρ ^ 3))) * B ^ 2 =
@@ -79,7 +79,7 @@ theorem critShare_max {ρ : ℝ} (hρ : 1 ≤ ρ) {B : ℝ} (hB : 0 ≤ B) (hne 
         (B - (1 + s) / 3) ^ 2 * (B + (2 * s - 1) / 3) := by ring
   linarith
 
-/-- **The threshold of Section 5.** The common relaxations form the half-line from
+/-- **The threshold of Section 6.** The common relaxations form the half-line from
 `1.3438342006…`. At the threshold the displayed condition is an equality, attained only at the
 critical share, which is `0.58821727…`. -/
 theorem common_threshold : ∃ ρ₀ : ℝ, 1.3438342006 < ρ₀ ∧ ρ₀ < 1.3438342007 ∧
