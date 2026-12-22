@@ -187,3 +187,4 @@ GenElect.lean
 GenProfile.lean
 GenFamily.lean
 GenSingle.lean
+GenOne.lean
