@@ -186,3 +186,4 @@ GenSmooth.lean
 GenElect.lean
 GenProfile.lean
 GenFamily.lean
+GenSingle.lean
