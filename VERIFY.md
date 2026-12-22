@@ -28,8 +28,8 @@ The last command performs a full replay. It runs the exact checks and cross-chec
 
 [Three.Bellman.paper](lean/Paper.lean) takes **Tests P** and **Subdivision P**, both for the same function on the reals. Its conclusions include the unique zero in the specified interval, an enclosure of the distortion, a truthful-response witness and the two edge tests, the upper bound against separately relabeled rules for every size, and the competing welfare bound for each size at least 4,000. [Response.guarantee](lean/SharpRule.lean) and [Response.truthful](lean/TruthfulRule.lean) turn the witness into probability, welfare and deviation inequalities. Applying these statements to all labeled profiles uses the dictionary below. No continuity or compatibility between competing rules at different sizes is assumed.
 
-* **Unconditional Lean results** include the weighted contraction and bounded fixed point for each real parameter, the algebra of the three-name representation, the ticket transfer at the orbit interface, and the second-difference and box implications with their displayed hypotheses.
-* **Proof-relevant programs** establish finite inequalities for the two inputs. Identifying those inequalities with their quantified real versions requires Appendix A and the bridges below. The passing axiom audit cannot establish either input.
+* **Both inputs are theorems in Lean** for the concrete polynomial guide: [tests](lean/CertTubes.lean) and [subdivision](lean/CoverMain.lean). The numerical tests in these proofs are evaluated by the Lean kernel, without native code. [exact_value and finite_rate](lean/CoverMain.lean) state Theorems 24 and 27 for actual voting rules without a numerical hypothesis.
+* **The Python programs** check the same two inputs independently of Lean. Reading their output as real inequalities uses Appendix A and the bridges below. The Lean proofs do not use this output.
 * **Many-candidate results** and the passage from labeled ballots to the tables below are covered by the modules of [Section 7](#7-results-for-any-number-of-candidates). They include finite minimax, the labeled-ballot reduction, adjacent-swap paths, rational vertex selection and the asymptotic estimates of Sections 3 to 10 of the paper.
 * **Written arguments** are still required for Section 11 of the paper and for the running-time statements. The literature and historical comparisons are not part of the formal development.
 
@@ -79,7 +79,7 @@ The welfare comparison now uses masses $8/n$ per voter and scores $19p$. The thr
 
 ### The real inputs after the sign tests
 
-[Tests](lean/ChartData.lean) extends [Active](lean/Opposite.lean), [Core](lean/Optimizer.lean) and [Guide](lean/GuideBridge.lean). Its numerical conditions involve $P$ alone. Here is how the tests supply the real inequalities. These translations, including the Taylor bounds, still require mathematical reading.
+[Tests](lean/ChartData.lean) extends [Active](lean/Opposite.lean), [Core](lean/Optimizer.lean) and [Guide](lean/GuideBridge.lean). Its numerical conditions involve $P$ alone. Here is how the Python tests supply the real inequalities. The Lean proofs described below follow the same steps, including the Taylor bounds.
 
 1. Direct bounds give $P(0)=0$, range $[-.001,1.99]$, range $[.01,1.99]$ on each of the four cells below, and $P(1.1)\le1.8629$. At $.18$ use the upper bound $.2599$. At $.65,.75,.8,.84,.9,1.1$ use the lower bounds $1.0601,1.27+10^{-8},1.38+10^{-8},1.4701,1.61+10^{-8},1.8601$.
 2. Write $\eta=10^{-12}$, $\gamma=10^{-7}$. For D the extended child polynomials B on $[.8,.925]$ and C on $[.84,1.1]$ give gap curvature at least eight. The parent dependence in the curvature is affine. A trial has gap at least $-\eta$ and absolute derivative at most $\gamma$. At distance $u$ the gap is thus at least $3u^2-\eta-\gamma^2/4$. For B when $x\le.47$, nonpositive slope at $q$ and convexity give the bound $10^{-4}$ instead. The feasible trial R on $[0,p]$ and S on $(p,q]$ give upper bounds $\eta$. The strict separation of R from $q$ matters at a branch break.
@@ -98,6 +98,10 @@ The welfare comparison now uses masses $8/n$ per voter and scores $19p$. The thr
 | $[.75,.90]$ | $[2.1,2.45]$ | |
 | $[.90,1.1]$ | $[1,2.45]$ | |
 | $[.903,1.1]$ | $[1,1.42]$ | |
+
+### The same tests inside Lean
+
+[CertPoly](lean/CertPoly.lean) represents a polynomial by integers over a power of ten. [Dec.nn](lean/CertPoly.lean) computes its coefficients on an interval in homogeneous coordinates, as in [tests/poly.py](tests/poly.py), and `nn_sound` proves that nonnegative coefficients give a nonnegative polynomial. [CertData](lean/CertData.lean) contains the lists of [tests/approx.py](tests/approx.py) and eight rounded compositions, such as B at the trial S. `near_sound` proves that each rounding error is at most $10^{-16}$. With these compositions every sign test has degree at most 31 and needs no subdivision. [CertStep](lean/CertStep.lean) proves the expansions of the two gaps around a trial choice, with the constants $2.7$ and $1.5$ in place of the curvature bounds of points 2 and 3. [guide](lean/CertGuide.lean) proves `Guide P`, and [tests](lean/CertTubes.lean) proves `Tests P` with the table of slopes above.
 
 ### What Lean derives from Tests
 
@@ -143,6 +147,8 @@ For corner evaluation the denominator is $D=2S$ to allow half steps. The integer
 
 Use the odd, linearly continued guide of [proxy](lean/Subdivision.lean). Positive arguments are rounded down at scale $S$ before applying oddness, with up to two truncations on the linear extension. On one axis the guide differs from the polynomial of its piece only by possible endpoint jumps below $10^{-13}$. The second derivative bound $2.5$ gives chord error at most $2.5w^2/8$ within that piece. Adding the endpoint errors and $2/S$ proves the required $10^{-8}+2.5w^2/8$ bound in chord. This completes the written construction of Regular. Lean adds $10^{-8}$ for the actual fixed point by [Guide.extension](lean/Subdivision.lean). [Box.transfer](lean/Corner.lean) charges $2w^2$ on each axis and multiplies each response error by at most eight at the feasible point. The resulting loss is at most $48\cdot10^{-8}+4.5\sum w^2$. [Tests.edges](lean/Subdivision.lean) combines all branches into EdgeTests.
 
+**The cover inside Lean.** [CoverDefs](lean/CoverDefs.lean) contains a third version of the cover. Coordinates and responses are integers in units of $10^{-10}$, and $p,q$ are replaced by $.6392219986$ and $.9016529960$. The function `cover` bisects a box until it is empty, lies in one of the regions above or passes the test at its eight corners. Along the segment of $b$ the comparison is a convex quadratic function with known values at both ends and a known leading coefficient, so `quad` tests its minimum exactly. The threshold is $1.1\cdot10^{-6}+5\sum w^2$ at one rounded value of $e$. The excess over $10^{-6}$ covers all of $I$. [seg_ends](lean/CoverResp.lean) proves the chord bounds for the rounded responses, [leaf_regular](lean/CoverSound.lean) constructs `Regular`, and [cover_sound](lean/CoverSound.lean) follows the bisection. The eight files `CoverRun*.lean` evaluate the cover in the Lean kernel, one for each choice of $i$, $j$ and the diagonal flag. Together they accept 24,481 boxes by corner tests and 933 in the special regions. [subdivision](lean/CoverMain.lean) combines them.
+
 
 ## 5. Finite comparison, attainment and approximation
 
@@ -183,13 +189,14 @@ These modules start from the definitions of Section 2 of the paper. A [Profile](
 | Theorem 14, Corollary 15 | [same_frontier](lean/SameFrontier.lean), [power_norms](lean/PowerFrontier.lean), [power_optimal](lean/SPTable.lean) |
 | Theorem 16 | [unknown_power](lean/AnyPower.lean) |
 | Theorem 17 and Corollary 18 | [three_all](lean/ThreeRanks.lean), [separation, tickets_truthful](lean/ThreeTickets.lean), [eight_all, tickets_all](lean/ThreeEight.lean), [truthful_value](lean/ThreeExact.lean) |
+| Theorems 24 and 27 | [exact_value, finite_rate](lean/CoverMain.lean) |
 | Proposition 19 and the table of finite values | [finite_program](lean/ThreeProgram.lean), [finite_maximizer](lean/ThreeRational.lean), [finite_table](lean/ThreeTable.lean) |
 | Theorem 20 and its formula for one norm | [full_norm](lean/NormFrontier.lean), [mixValue_single](lean/NormOne.lean) |
 | Theorem 21 | [full_price, two_powers_lower, allPowersConst_num, allPowersConst_formula](lean/FullPrice.lean) |
 
 **Scope.** Seven points matter when comparing the statements.
 
-1. `truthful_value` keeps the hypotheses `Tests P` and `Subdivision P` of Section 4 above. All other results in the table have no numerical hypothesis. The finite values for 1 through 24 voters are checked by the Lean kernel from the lists in [tests/finite.json](tests/finite.json), without native code.
+1. `truthful_value` has the hypotheses `Tests P` and `Subdivision P` of Sections 3 and 4 above. `exact_value` applies it to the concrete guide, for which both are proved. No other result in the table has a numerical hypothesis. The finite values for 1 through 24 voters are checked by the Lean kernel from the lists in [tests/finite.json](tests/finite.json), without native code.
 2. `same_frontier` is uniform over families of norms that depend on the number of candidates. The hypothesis `Attained` says that the largest price at each rank is attained, which holds for every finite family.
 3. `short_sum` and `short_range` hold for all ballot lengths from one to the number of candidates at once. The factor tends to one uniformly in the length. Truthfulness is needed only on a domain that contains a multiple of every proper prefix.
 4. The proof of `unknown_power` differs from the paper. It does not use the exact constant for each single power. It bounds the least total price directly for three ranges of the exponent, with targets that are explicit in the exponent.

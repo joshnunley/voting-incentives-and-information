@@ -155,3 +155,16 @@ CertStep.lean
 CertGap.lean
 CertGuide.lean
 CertTubes.lean
+CoverDefs.lean
+CoverResp.lean
+CoverLeaf.lean
+CoverSound.lean
+CoverRun000.lean
+CoverRun001.lean
+CoverRun010.lean
+CoverRun011.lean
+CoverRun100.lean
+CoverRun101.lean
+CoverRun110.lean
+CoverRun111.lean
+CoverMain.lean
